@@ -9,37 +9,37 @@ import Image from "next/image";
 
 const people = [
   {
-    id: Math.random().toString(),
+    id: "1",
     profile: profile1,
     name: "Christopher_Nolan",
     userName: "christopherNol",
   },
   {
-    id: Math.random().toString(),
+    id: "2",
     profile: profile2,
     name: "Ammar Ameer3",
     userName: "ammar_taha",
   },
   {
-    id: Math.random().toString(),
+    id: "3",
     profile: profile3,
     name: "S7S",
     userName: "charls",
   },
   {
-    id: Math.random().toString(),
+    id: "4",
     profile: profile4,
     name: "MohammedAmeer218",
     userName: "moh1thenameer2",
   },
   {
-    id: Math.random().toString(),
+    id: "5",
     profile: profile5,
     name: "abdallahameertaha",
     userName: "ing abdallah",
   },
   {
-    id: Math.random().toString(),
+    id: "6",
     profile: profile6,
     name: "Pedro_Pascal",
     userName: "pedro pascal",
@@ -69,8 +69,8 @@ export default function RightSideBar() {
           <div className="flex items-center gap-1 hover:cursor-pointer">
             <Image
               className="w-11 h-11 rounded-full"
-              src={person.profile}
-              alt={person.id}
+              src={person?.profile}
+              alt={person?.id}
             />
             <div className="flex flex-col items-start">
               <p className="font-bold">{person.name}</p>

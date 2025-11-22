@@ -9,18 +9,32 @@ import StoryShow from "./components/StoryShow";
 import { useState } from "react";
 import LeftSideBar from "./components/leftSideBar";
 import RightSideBar from "./components/rightSideBar";
+import ShareDialog from "./components/shareDialog";
+import CommentsDialog from "./components/commentsDialog";
 import { IoIosMore as MoreIcon } from "react-icons/io";
+
 import {
   LuMessageCircle as MessageIcon,
   LuHeart as HeartIcon,
   LuSend as SendIcon,
 } from "react-icons/lu";
 import { FaHeart as FullHeartIcon } from "react-icons/fa";
-import { RiBookmarkLine as BookMarkIcon } from "react-icons/ri";
+import {
+  RiBookmarkLine as BookMarkIcon,
+  RiBookmarkFill as FillBookMark,
+} from "react-icons/ri";
 type Story = {
   id: string;
   image: string | StaticImageData;
+  user: string;
   comment?: string;
+};
+
+type Posts = {
+  id: string;
+  image: string | StaticImageData;
+  user: string;
+  userProfile: string | StaticImageData;
 };
 
 export default function Home() {
@@ -46,7 +60,11 @@ export default function Home() {
 
   const [StoryData, setStoryData] = useState<Story | null>(null);
   const [openStory, setOpenStory] = useState(false);
+  const [openShareDialog, setOpenShareDialog] = useState(false);
+  const [openCommentsDialog, setOpenCommentsDialog] = useState(false);
+  const [selectedPost, setSelectedPost] = useState<Posts | null>(null);
   const [like, setLike] = useState(false);
+  const [isMarked, setIsMarked] = useState(false);
   return (
     <>
       <div className="flex justify-center w-full h-full">
@@ -57,7 +75,12 @@ export default function Home() {
             {stories.map((story) => (
               <div
                 onClick={() => {
-                  setStoryData(story);
+                  setStoryData({
+                    id: story.id,
+                    image: story.image,
+                    user: "",
+                    comment: story.comment,
+                  });
                   setOpenStory(true);
                 }}
                 key={story?.id}
@@ -112,16 +135,49 @@ export default function Home() {
                       className="w-6 h-6 hover:cursor-pointer pop-animation"
                     />
                   )}
-                  <MessageIcon className="w-6 h-6 hover:cursor-pointer" />
-                  <SendIcon className="w-6 h-6 hover:cursor-pointer" />
+                  <MessageIcon
+                    onClick={() => {
+                      setSelectedPost(post);
+                      setOpenCommentsDialog(true);
+                    }}
+                    className="w-6 h-6 hover:cursor-pointer"
+                  />
+                  <SendIcon
+                    onClick={() => setOpenShareDialog(true)}
+                    className="w-6 h-6 hover:cursor-pointer"
+                  />
                 </div>
-                <BookMarkIcon className="w-6 h-6 hover:cursor-pointer" />
+                {isMarked ? (
+                  <FillBookMark
+                    onClick={() => setIsMarked(false)}
+                    className="w-6 h-6 hover:cursor-pointer pop-animation"
+                  />
+                ) : (
+                  <BookMarkIcon
+                    onClick={() => setIsMarked(true)}
+                    className="w-6 h-6 hover:cursor-pointer pop-animation"
+                  />
+                )}
               </div>
             </div>
           ))}
         </div>
         <LeftSideBar />
       </div>
+      {openShareDialog ? (
+        <ShareDialog setOpenDialog={setOpenShareDialog} />
+      ) : null}
+      {openCommentsDialog ? (
+        <CommentsDialog
+          setOpenCommentDialog={setOpenCommentsDialog}
+          post={selectedPost}
+          setSelectedPost={setSelectedPost}
+          like={like}
+          setLike={setLike}
+          marked={isMarked}
+          setIsMarked={setIsMarked}
+        />
+      ) : null}
       {StoryData && (
         <StoryShow
           openStory={openStory}

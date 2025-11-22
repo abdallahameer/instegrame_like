@@ -45,6 +45,15 @@
   animation: pop 0.25s ease-in-out;
 }
 
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none; /* IE and Edge */
+  scrollbar-width: none; /* Firefox */
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
