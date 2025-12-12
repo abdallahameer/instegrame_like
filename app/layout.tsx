@@ -1,10 +1,10 @@
 import "./globals.css";
 import { Poppins } from "next/font/google";
-
 const poppins = Poppins({
   subsets: ["latin"],
   weight: ["400", "600", "700"], // choose the weights you need
 });
+import Providers from "./provider";
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -12,7 +12,9 @@ export default function RootLayout({
 }>) {
   return (
     <html className="h-full" dir="rtl" lang="en">
-      <body className={poppins.className}>{children}</body>
+      <Providers>
+        <body className={poppins.className}>{children}</body>
+      </Providers>
     </html>
   );
 }

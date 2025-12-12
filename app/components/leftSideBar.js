@@ -1,3 +1,4 @@
+"use client"
 import Image from "next/image";
 import InstagramImage from "../../assets/leftSideBar/instagram_text_logo.png";
 import profile from "../../assets/leftSideBar/profile.jpg";
@@ -12,7 +13,11 @@ import {
   LuPlus as PlusIcon,
 } from "react-icons/lu";
 import { IoMenu as MenuIcon } from "react-icons/io5";
+import { useRouter } from "next/navigation";
 export default function LeftSideBar() {
+
+  const router = useRouter()
+  
   return (
     <div
       dir="ltr"
@@ -36,7 +41,7 @@ export default function LeftSideBar() {
           <ReelIcon className="w-6 h-6" />
           <p>Reels</p>
         </div>
-        <div className="flex items-center hover:cursor-pointer justify-start gap-3">
+        <div onClick={() => router.push("/messenger")} className="flex items-center hover:cursor-pointer justify-start gap-3">
           <SendIcon className="w-6 h-6" />
           <p>Messages</p>
         </div>

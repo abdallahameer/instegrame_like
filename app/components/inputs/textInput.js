@@ -1,12 +1,15 @@
+"use client";
+
 import { LuSearch as SearchIcon } from "react-icons/lu";
 
 export default function TextInput({
   className = "",
-  placeholder,
-  value,
-  onChange,
+  placeholder = "Search",
+  value = "",
+  onChange = () => {},
   inputClassName = "",
   type = "text",
+  name = "",
 }) {
   return (
     <div

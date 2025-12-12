@@ -25,6 +25,7 @@ export default function CommentsDialog({
   const [comentsLike, setCommentsLike] = useState([]);
   return (
     <div
+      onClick={() => setOpenCommentDialog(false)}
       dir="ltr"
       className="fixed inset-0 z-50 flex items-center justify-center bg-black/10 backdrop-blur-sm transition-all"
     >
@@ -35,7 +36,10 @@ export default function CommentsDialog({
         }}
         className="absolute top-3 right-3 w-7 h-7 text-white hover:cursor-pointer"
       />
-      <div className="flex w-[60%] h-[95%]  rounded-md bg-[#212328]">
+      <div
+        onClick={(e) => e.stopPropagation()}
+        className="flex w-[60%] h-[95%]  rounded-md bg-[#212328]"
+      >
         <Image className="w-full h-full" src={post.image} alt={post.id} />
         <div className="flex flex-col gap-8 w-full h-full p-3">
           <div className="flex flex-col gap-8 w-full h-[80%] overflow-scroll scrollbar-hide">
